@@ -2,7 +2,7 @@ def rpn_read(s):
     stack = []
     for i in s:
         if type(i) == type(1):
-            stack.push(i)
+            stack.append(i)
         elif i in '+-*/':
             b = stack.pop()
             a = stack.pop()
@@ -15,6 +15,7 @@ def rpn_read(s):
                     c = a * b
                 case '/':
                     c = a / b
-            stack.push(c)
+            stack.append(c)
     return stack.pop()       
+print(rpn_read([1, 2, '+', 3, '*', 4, '-']))
                                                      
